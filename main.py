@@ -79,6 +79,9 @@ def load_tasks():
     except FileNotFoundError:
         return {}
 
+def get_time():
+    now = datetime.datetime.now()
+    return now.strftime("%Y-%m-%d %H:%M")
 
 
 def handle_number_commands(prompt,task_dict): #for number commands, 
@@ -104,24 +107,61 @@ def handle_number_commands(prompt,task_dict): #for number commands,
     else:
         print("Type a number from 1 to 5.")
 
+def handle_commands(prompt,task_dict): #for CLI commands
+    prompt = prompt.strip()
+    prompt = prompt.split(" ")
+    command=prompt[0].lower()
+    if command == "/add" or command == "/create":
+        add_task(prompt[1],task_dict)
+
+    elif command == "/delete":
+        delete_task(prompt[1], task_dict)
+
+    elif command == "/done":
+        mark_task_as_done(prompt[1], task_dict)
+
+    elif command == "/show" or command == "/list":
+        print("Your tasks: " + show_tasks(task_dict))
+
+    elif command == "/save":
+        save_tasks(task_dict)
+        print("Tasks saved.")
+
+    elif command == "/exit":
+        save_tasks(task_dict)
+        print("Tasks saved. Exiting the program.")
+        exit()
+
+    elif command == "/reset" or command == "/clear":
+        task_dict.clear()
+        print("All tasks have been cleared.")
+
+    elif command == "/time":
+        print("Current time: " + get_time())
+
+    elif command == "/help":
+        print("""Command List:
+        /add <task> or /create <task> - Add a new task
+        /delete <task> - Delete a task by name or number
+        /done <task> - Mark a task as done by name or number
+        /show or /list - Show all tasks
+        /time - Show current time
+        /reset - Delete evry command
+        /save - Save tasks to file
+        /exit - Save and exit the program""")
     
 def main():
     task_dict = load_tasks()
-    print("Welcome to To-Do Manager!")
-    print("""Type a number from 1 to 5 to choose an option:
-1. Add a new task
-2. Mark a task as done
-3. Delete a task
-4. Show all tasks
-5. Save and exit""")
+    print(get_time() + "\nWelcome to To-Do Manager!")
+    print("""Type /help for the command list""")
     while True:
         prompt=input()
         try:
             prompt=int(prompt)
             handle_number_commands(prompt,task_dict)
         except ValueError:
-            print("Type a number from 1 to 5.")
-           
+            handle_commands(prompt,task_dict)
+            
         
 
 if __name__ == "__main__":
