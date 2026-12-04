@@ -14,12 +14,12 @@ def add_task(task:str,task_dict:dict):
         task_dict[task] = False
         print(f"Task '{task}' added.")
 
-def delete_task(task, task_dict):
+def delete_task(task: str, task_dict: dict):
     try:
         tasknumber = int(task)
         if 0 < tasknumber <= len(task_dict): #bigger than 0 and smaller than the length of the task list
-            task = list(task_dict.keys())[tasknumber - 1] #make a list of the keys and get the task at the index of tasknumber - 1
-            del task_dict[task]                   #delete the task from the task list
+            task_name = list(task_dict.keys())[tasknumber - 1] #make a list of the keys and get the task at the index of tasknumber - 1
+            del task_dict[task_name]                   #delete the task from the task list
         else:
             print("Invalid task number.")
             return
@@ -64,7 +64,7 @@ def mark_task_as_done(task, task_dict:dict):
         elif task in task_dict and task_dict[task] is True:
             print("Task is already done")
         else:
-            print("Task doesn't excists.")
+            print("Task doesn't exists.")
     except KeyError:
         print("Task not found.")
 
@@ -78,38 +78,18 @@ def load_tasks():
             return json.load(tasks_file)
     except FileNotFoundError:
         return {}
+    except json.JSONDecodeError:
+        print("Error: tasks.json is not a valid JSON file.")
+        return {}
 
 def get_time():
     now = datetime.datetime.now()
     return now.strftime("%Y-%m-%d %H:%M")
 
 
-def handle_number_commands(prompt,task_dict): #for number commands, 
-    if prompt == 1:
-        task = input("Enter your new task: ")
-        add_task(task, task_dict)
-
-    elif prompt == 2:
-        number = input("Enter the number or the name of the task to mark as done: ")
-        mark_task_as_done(number, task_dict)
-
-    elif prompt == 3:
-        name = (input("Enter the number or the name of the task to delete: "))
-        delete_task(name, task_dict)
-
-    elif prompt == 4:
-        print("Your tasks: " + show_tasks(task_dict))
-
-    elif prompt == 5:
-        save_tasks(task_dict)
-        print("Tasks saved. Exiting the program.")
-        exit()
-    else:
-        print("Type a number from 1 to 5.")
-
 def handle_commands(prompt,task_dict): #for CLI commands
     prompt = prompt.strip()
-    prompt = prompt.split(" ")
+    prompt = prompt.split(" ", maxsplit=1) #split the command into command and task
     command=prompt[0].lower()
     if command == "/add" or command == "/create":
         add_task(prompt[1],task_dict)
@@ -146,21 +126,19 @@ def handle_commands(prompt,task_dict): #for CLI commands
         /done <task> - Mark a task as done by name or number
         /show or /list - Show all tasks
         /time - Show current time
-        /reset - Delete evry command
+        /reset - Delete every command
         /save - Save tasks to file
         /exit - Save and exit the program""")
-    
+    else:
+        print("Invalid command. Type /help for the command list.")
+
 def main():
     task_dict = load_tasks()
     print(get_time() + "\nWelcome to To-Do Manager!")
     print("""Type /help for the command list""")
     while True:
         prompt=input()
-        try:
-            prompt=int(prompt)
-            handle_number_commands(prompt,task_dict)
-        except ValueError:
-            handle_commands(prompt,task_dict)
+        handle_commands(prompt,task_dict)
             
         
 
