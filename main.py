@@ -1,7 +1,8 @@
 # Todo Manager 
 # © 2026 Tarekthedev
+import json 
+import datetime
 
-task_dict = {}
 
 def add_task(task:str,task_dict:dict):
     if not task.strip():
@@ -30,7 +31,7 @@ def delete_task(task, task_dict):
             return 
 
     print(f"Task '{task}' deleted.")
-    print("Updated task list: " + show_tasks(task_dict))
+    print("Updated task list:  " + show_tasks(task_dict))
 
 
 def show_tasks(task_dict):
@@ -67,9 +68,22 @@ def mark_task_as_done(task, task_dict:dict):
     except KeyError:
         print("Task not found.")
 
-def handle_command(prompt,task_dict):
+def save_tasks(task_dict):
+    with open("tasks.json", encoding="UTF-8", mode="w") as tasks_file:
+        json.dump(task_dict, tasks_file, indent=4)
+
+def load_tasks():
+    try:
+        with open("tasks.json", encoding="UTF-8", mode="r") as tasks_file:
+            return json.load(tasks_file)
+    except FileNotFoundError:
+        return {}
+
+
+
+def handle_number_commands(prompt,task_dict): #for number commands, 
     if prompt == 1:
-        task = input("Enter your task: ")
+        task = input("Enter your new task: ")
         add_task(task, task_dict)
 
     elif prompt == 2:
@@ -85,31 +99,30 @@ def handle_command(prompt,task_dict):
 
     elif prompt == 5:
         save_tasks(task_dict)
-        print("Bye!")
+        print("Tasks saved. Exiting the program.")
         exit()
     else:
         print("Type a number from 1 to 5.")
 
-def save_tasks(task_dict):
-    pass #Coming soon
-
+    
 def main():
-
+    task_dict = load_tasks()
     print("Welcome to To-Do Manager!")
-    print("""Type a Number:
-    1 Create new Todo.
-    2 Mark Todo as done
-    3 Delete Todo
-    4 Show Todo List
-    5 Exit """)
+    print("""Type a number from 1 to 5 to choose an option:
+1. Add a new task
+2. Mark a task as done
+3. Delete a task
+4. Show all tasks
+5. Save and exit""")
     while True:
         prompt=input()
         try:
             prompt=int(prompt)
+            handle_number_commands(prompt,task_dict)
         except ValueError:
-            print("Invalid input. Please enter a number.")
-            continue
-        handle_command(prompt,task_dict)
+            print("Type a number from 1 to 5.")
+           
+        
 
 if __name__ == "__main__":
     main()
