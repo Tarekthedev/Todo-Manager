@@ -10,10 +10,12 @@ A simple command-line To-Do Manager written in Python. It lets you create, manag
 - Add new tasks
 - Delete tasks
 - Mark tasks as completed
+- Change task priority (low, medium, high)
 - View all tasks and their status
 - Save and load tasks using JSON
 - Display the current date and time
-
+- Reset all tasks
+- Help command to list all available commands
 
 ## Requirements
 * Python 3.x
@@ -33,6 +35,7 @@ python main.py
 | `/done <task>` | Mark a task as completed |
 | `/show` | Show all tasks |
 | `/time` | Show the current date and time |
+| `/priority <task> <low/medium/high>` | Change the priority of a task |
 | `/reset` | Delete all tasks |
 | `/save` | Save tasks |
 | `/help` | Show all available commands |
@@ -41,9 +44,14 @@ python main.py
 ## Data Storage
 
 Tasks are saved locally in a tasks.json file.
-Each task has a status:
+Each task has a status and a priority level. The status is represented as a boolean value:
 - false – Not completed
 - true – Completed
+
+The priority is represented as a string value:
+- low
+- medium
+- high
 
 ## License
 This project is licensed under the MIT License. See the LICENSE file for details.
