@@ -62,7 +62,7 @@ def mark_task_as_done(task, task_dict:dict):
                     print("Task is already done")
             else:
                 print("Invalid task number.")
-        elif task in task_dict and task_dict[task] is True:
+        elif task in task_dict and task_dict[task]["done"] is True:
             print("Task is already done")
         else:
             print("Task doesn't exists.")
@@ -75,11 +75,8 @@ def change_priority(task, task_dict:dict, new_priority:int):
         print("Invalid priority. Please choose from 'low', 'medium', or 'high'.")
         return
     if task in task_dict:
-        try:
-            task_dict[task]["priority"] = new_priority
-            print(f"Priority for task '{task}' changed to {new_priority}.")
-        except IndexError: #
-            print("False Formatting. Please use the format: /priority <task> <low/medium/high>")
+        task_dict[task]["priority"] = new_priority
+        print(f"Priority for task '{task}' changed to {new_priority}."
     else:
         print("Task not found.")
 
@@ -150,7 +147,7 @@ def handle_commands(prompt,task_dict): #for CLI commands
         /show or /list - Show all tasks
         /priority <task> <low/medium/high> - Change the priority of a task
         /time - Show current time
-        /reset - Delete every command
+        /reset - Delete all Tasks
         /save - Save tasks to file
         /exit - Save and exit the program""")
     else:
