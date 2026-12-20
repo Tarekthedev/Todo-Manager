@@ -86,11 +86,8 @@ def change_priority(task, task_dict:dict, new_priority:str):
         print("Invalid priority. Please choose from 'low', 'medium', or 'high'.")
         return
     if task in task_dict:
-        try:
-            task_dict[task]["priority"] = new_priority
-            print(f"Priority for task '{task}' changed to {new_priority}.")
-        except IndexError: 
-            print("False Formatting. Please use the format: /priority <task> <low/medium/high>")
+        task_dict[task]["priority"] = new_priority
+        print(f"Priority for task '{task}' changed to {new_priority}.")
     else:
         print("Task not found.")
 
@@ -162,7 +159,7 @@ def handle_commands(prompt,task_dict): #for CLI commands
         /show or /list - Show all tasks
         /priority <task> <low/medium/high> - Change the priority of a task
         /time - Show current time
-        /reset - Delete every command
+        /reset - Delete all Tasks
         /save - Save tasks to file
         /exit - Save and exit the program""")
     else:
