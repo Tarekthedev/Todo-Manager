@@ -5,18 +5,24 @@ import json
 import datetime
 
 
-def add_task(task:str,task_dict:dict):
-    if not task.strip():
-        print("Task cannot be empty.")
-    elif task.strip() in task_dict:
+def add_task(task:list,task_dict:dict):
+    if len(task) < 2:
+        print("Please specify a task.")
+        return
+    task=task[1].strip()
+    if task in task_dict:
         print("Task exists already")
     else:
-        task = task.strip()
-        task_dict[task] = {"done": False, "priority": "medium"}
+        task_dict[task] = {"done": False, "priority": "medium", "created_at": get_time()} #TODO use created_at to store the time the task was created
         print(f"Task '{task}' added.")
 
-def delete_task(task: str, task_dict: dict):
+
+def delete_task(task, task_dict: dict):
+    if len(task) < 2:
+        print("Please specify a task.")
+        return
     try:
+        task = task[1].strip()
         tasknumber = int(task)
         if 0 < tasknumber <= len(task_dict): #bigger than 0 and smaller than the length of the task list
             task_name = list(task_dict.keys())[tasknumber - 1] #make a list of the keys and get the task at the index of tasknumber - 1
@@ -46,30 +52,35 @@ def show_tasks(task_dict):
         return result
 
 def mark_task_as_done(task, task_dict:dict):
-    try:
-        if task in task_dict and task_dict[task]["done"] is False: 
-            task_dict[task]["done"] = True
-            print(f"Task '{task}' marked as done.")
-        elif task.isdigit():
-            task=int(task)
-            task_list=list(task_dict.keys())
-            if 0 < task <= len(task_list):
-                task = task_list[task-1]
-                if task_dict[task]["done"] is False :
-                    task_dict[task]["done"] = True
-                    print(f"Task '{task}' marked as done.")
-                else:
-                    print("Task is already done")
-            else:
-                print("Invalid task number.")
-        elif task in task_dict and task_dict[task] is True:
-            print("Task is already done")
-        else:
-            print("Task doesn't exists.")
-    except KeyError:
-        print("Task not found.")
+    if len(task) < 2:
+        print("Please specify a task.")
+        return
 
-def change_priority(task, task_dict:dict, new_priority:int):
+    task = task[1].strip()
+
+    if not task:
+        print("Task cannot be empty.")
+        return
+    
+    if task.isdigit():  # Check if task is a number
+        tasknumber = int(task)
+        if not 0 < tasknumber <= len(task_dict):
+            print("Invalid task number.")
+            return
+        task = list(task_dict.keys())[tasknumber - 1]
+
+    if task not in task_dict:
+        print("Task doesn't exist.")
+        return
+    
+    if task_dict[task]["done"]:
+        print("Task is already done.")
+        return
+    
+    task_dict[task]["done"] = True
+    print(f"Task '{task}' marked as done.")
+
+def change_priority(task, task_dict:dict, new_priority:str):
     task = task.strip()
     if new_priority not in ["low", "medium", "high"]:
         print("Invalid priority. Please choose from 'low', 'medium', or 'high'.")
@@ -78,7 +89,7 @@ def change_priority(task, task_dict:dict, new_priority:int):
         try:
             task_dict[task]["priority"] = new_priority
             print(f"Priority for task '{task}' changed to {new_priority}.")
-        except IndexError: #
+        except IndexError: 
             print("False Formatting. Please use the format: /priority <task> <low/medium/high>")
     else:
         print("Task not found.")
@@ -105,14 +116,15 @@ def handle_commands(prompt,task_dict): #for CLI commands
     prompt = prompt.strip()
     prompt = prompt.split(" ", maxsplit=1) #split the command into command and task
     command=prompt[0].lower()
-    if command == "/add" or command == "/create":
-        add_task(prompt[1],task_dict)
 
-    elif command == "/delete":
-        delete_task(prompt[1], task_dict)
+    if command == "/add" or command == "/create":
+        add_task(prompt,task_dict)
+
+    elif command == "/delete" or command == "/del":
+        delete_task(prompt, task_dict)
 
     elif command == "/done":
-        mark_task_as_done(prompt[1], task_dict)
+        mark_task_as_done(prompt, task_dict)
 
     elif command == "/show" or command == "/list":
         print("Your tasks: " + show_tasks(task_dict))
@@ -155,6 +167,7 @@ def handle_commands(prompt,task_dict): #for CLI commands
         /exit - Save and exit the program""")
     else:
         print("Invalid command. Type /help for the command list.")
+
 
 def main():
     task_dict = load_tasks()
