@@ -109,11 +109,23 @@ def get_time():
     now = datetime.datetime.now()
     return now.strftime("%Y-%m-%d %H:%M") 
 
+def show_details(task,task_dict):
+    task = task.strip()
+    if task in task_dict:
+        details = task_dict[task]
+        status = "Done" if details["done"] else "Not Done"
+        print(f"Details for task '{task}':\n")
+        print(f"Status: {status}")
+        print(f"Priority: {details['priority']}")
+        print(f"Created at: {details['created_at']}")
+    else:
+        print("Task not found.")
+
+
 def handle_commands(prompt,task_dict): #for CLI commands
     prompt = prompt.strip()
     prompt = prompt.split(" ", maxsplit=1) #split the command into command and task
     command=prompt[0].lower()
-
     if command == "/add" or command == "/create":
         add_task(prompt,task_dict)
 
@@ -151,6 +163,13 @@ def handle_commands(prompt,task_dict): #for CLI commands
         except IndexError:
             print("False Formatting. Please use the format: /priority <task> <low/medium/high>")
     
+    elif command == "/details":
+        try:
+            task = prompt[1].strip()
+            show_details(task, task_dict)
+        except IndexError:
+            print("Please specify a task to view details.")
+
     elif command == "/help":
         print("""Command List:
         /add <task> or /create <task> - Add a new task
@@ -161,6 +180,8 @@ def handle_commands(prompt,task_dict): #for CLI commands
         /time - Show current time
         /reset - Delete all Tasks
         /save - Save tasks to file
+        /details - Show details of a task
+        /help - Show the command list
         /exit - Save and exit the program""")
     else:
         print("Invalid command. Type /help for the command list.")

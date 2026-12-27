@@ -40,11 +40,17 @@ python main.py
 | `/save` | Save tasks |
 | `/help` | Show all available commands |
 | `/exit` | Save and exit the program |
+| `/details <task>`           | Show details of a task                          |
 
 ## Data Storage
+Tasks are stored locally in a tasks.json file.
 
-Tasks are saved locally in a tasks.json file.
-Each task has a status and a priority level. The status is represented as a boolean value:
+Each task contains:
+- A completion status (Done or Not Done)
+- A priority level (Low, Medium, or High)
+- A creation timestamp
+
+The status is represented as a boolean value:
 - false – Not completed
 - true – Completed
 
@@ -52,6 +58,7 @@ The priority is represented as a string value:
 - low
 - medium
 - high
+
 
 ## License
 This project is licensed under the MIT License. See the LICENSE file for details.
