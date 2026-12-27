@@ -13,7 +13,7 @@ def add_task(task:list,task_dict:dict):
     if task in task_dict:
         print("Task exists already")
     else:
-        task_dict[task] = {"done": False, "priority": "medium", "created_at": get_time()} #TODO use created_at to store the time the task was created
+        task_dict[task] = {"done": False, "priority": "medium", "created_at": get_time()} 
         print(f"Task '{task}' added.")
 
 
@@ -45,10 +45,10 @@ def show_tasks(task_dict):
     if not task_dict:
         return ("No tasks available.")
     else:
-        result = "\n"
+        result = "number | name | status | prioirity | created at \n"
         for i, (task, details) in enumerate(task_dict.items(), start=1):
             status = "Done" if details["done"] is True else "Not Done"
-            result += f"{i}. {task} - {status} - {details['priority']}\n"
+            result += f"\t\t{i}. {task} - {status} - {details['priority']} - {details["created_at"]}\n"
         return result
 
 def mark_task_as_done(task, task_dict:dict):
@@ -107,7 +107,7 @@ def load_tasks():
 
 def get_time():
     now = datetime.datetime.now()
-    return now.strftime("%Y-%m-%d %H:%M")
+    return now.strftime("%Y-%m-%d %H:%M") 
 
 def handle_commands(prompt,task_dict): #for CLI commands
     prompt = prompt.strip()
@@ -164,7 +164,7 @@ def handle_commands(prompt,task_dict): #for CLI commands
         /exit - Save and exit the program""")
     else:
         print("Invalid command. Type /help for the command list.")
-
+    save_tasks(task_dict)
 
 def main():
     task_dict = load_tasks()
