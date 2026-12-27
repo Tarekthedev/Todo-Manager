@@ -41,6 +41,8 @@ python main.py
 | `/help` | Show all available commands |
 | `/exit` | Save and exit the program |
 | `/details <task>`           | Show details of a task                          |
+| `/info`                             | Show project information                                                |
+| `/licence`                                    | Show project licence                                                                        |
 
 ## Data Storage
 Tasks are stored locally in a tasks.json file.
@@ -58,7 +60,6 @@ The priority is represented as a string value:
 - low
 - medium
 - high
-
 
 ## License
 This project is licensed under the MIT License. See the LICENSE file for details.

@@ -170,6 +170,16 @@ def handle_commands(prompt,task_dict): #for CLI commands
         except IndexError:
             print("Please specify a task to view details.")
 
+    elif command == "info":
+        print("To-Do Manager  - A simple command-line task manager.")
+        print("Author: Tarekthedev")
+        print("For help, type /help.")
+        print("For more information, visit the GitHub repository.")
+        print("GitHub: https://github.com/Tarekthedev/Todo-Manager")
+
+    elif command == "/license":
+        print("This project is licensed under the MIT License. See the LICENSE file for details.")
+
     elif command == "/help":
         print("""Command List:
         /add <task> or /create <task> - Add a new task
@@ -182,6 +192,8 @@ def handle_commands(prompt,task_dict): #for CLI commands
         /save - Save tasks to file
         /details - Show details of a task
         /help - Show the command list
+        /info` - Show project information                                                |
+        /licence - Show project licence
         /exit - Save and exit the program""")
     else:
         print("Invalid command. Type /help for the command list.")
